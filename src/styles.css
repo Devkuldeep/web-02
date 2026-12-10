@@ -1,23 +1,25 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/roboto-mono";
 
 @theme {
   /* Colour (sampled from the reference) */
-  --color-ink: #030000;
-  --color-cream: #f9f3e7;
   --color-paper: #ffffff;
-  --color-mute: #99998f;
+  --color-ink: #000000;
+  --color-fog: #8e9093; /* inactive links */
+  --color-rule: #d9d9d9;
+  --color-lemon: #fafe45;
+  --color-sky: #7098fa;
+  --color-iris: #9399fb;
+  --color-tangerine: #f09662;
+  --color-blossom: #f6c1f7;
+  --color-citron: #ddef75;
+  --color-mint: #7fe993; /* pill links */
+  --color-deep: #0f3b3f; /* pill text */
 
   /* Type */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --text-label: 0.8125rem; /* 13px: column headings + links */
-  --text-label--line-height: 1;
-  --text-legal: 0.6875rem; /* 11px: bottom bar */
-  --text-legal--line-height: 1;
-  --tracking-label: 0.01em;
-
-  /* Layout */
-  --spacing-gutter: clamp(1rem, 2.78vw, 2.5rem); /* 40px at 1440, 16px at 390 */
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono Variable", ui-monospace, monospace;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -37,7 +39,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cream);
+    outline: 2px solid currentColor;
     outline-offset: 4px;
   }
 }
@@ -117,5 +119,56 @@ html.lenis body {
   .hover-zoom:hover img,
   .hover-zoom:focus-visible img {
     transform: scale(1.06);
+  }
+
+  /* ---- footer-05 ---- */
+
+  /* A shape: the wrapper holds position and hover, the SVG inside is what GSAP drops in */
+  .labs-shape {
+    position: absolute;
+    transition: scale 0.6s var(--ease-out-expo);
+  }
+  .labs-shape:hover {
+    scale: 1.04;
+  }
+
+  /* A tilted pill link, positioned by its centre */
+  .labs-pill {
+    position: absolute;
+    translate: -50% -50%;
+    z-index: 0;
+  }
+  .labs-pill__link {
+    display: flex;
+    height: 2.72cqw;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--color-mint);
+    color: var(--color-deep);
+    font-size: 1.04cqw;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.3s var(--ease-out-expo);
+  }
+  .labs-pill__link:hover,
+  .labs-pill__link:focus-visible {
+    background: var(--color-citron);
+  }
+
+  /* Outlined round buttons and the newsletter pill */
+  .labs-chip {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-ink);
+    border-radius: 9999px;
+    transition:
+      background-color 0.3s var(--ease-out-expo),
+      color 0.3s var(--ease-out-expo);
+  }
+  .labs-chip:hover,
+  .labs-chip:focus-visible {
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 }
