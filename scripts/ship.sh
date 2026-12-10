@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Ship the current section branch: build check, commit, push, verify it is on
-# GitHub, then return to main and delete the local branch.
+# Ship the current section branch, only after scripts/show.sh has shown it to the
+# user: build check, commit, push, verify it is on GitHub, then return to main
+# and delete the local branch.
 # Usage: scripts/ship.sh ["commit message"]
 #   SHIP_TRAILER="Co-Authored-By: ..." adds a trailer line to the commit.
 set -euo pipefail
@@ -9,6 +10,9 @@ cd "$(dirname "$0")/.."
 branch="$(git branch --show-current)"
 [[ -n "$branch" && "$branch" != "main" ]] || { echo "Not on a section branch (currently: ${branch:-detached})." >&2; exit 1; }
 message="${1:-Add $branch}"
+
+# The user reviews every section before it leaves the machine.
+[[ -f ".shots/$branch/.shown" ]] || { echo "Not shown yet. Run scripts/show.sh, get the user's go-ahead, then ship." >&2; exit 1; }
 
 npx vite build --logLevel warn
 
@@ -30,6 +34,13 @@ remote_sha="$(git ls-remote --heads origin "$branch" | cut -f1)"
 
 git switch -q main
 git branch -q -D "$branch"
+rm -f ".shots/$branch/.shown"
+
+# Stop the dev server started by show.sh; its page no longer exists on main.
+if [[ -f .dev.pid ]]; then
+  kill "$(cat .dev.pid)" 2>/dev/null || true
+  rm -f .dev.pid
+fi
 
 repo="$(git remote get-url origin | sed -E 's#(git@github.com:|https://github.com/)##; s#\.git$##')"
 echo "Shipped $branch ($local_sha)"

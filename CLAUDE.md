@@ -17,6 +17,7 @@ One reference image becomes one section on its own branch; `main` holds only the
 
 - `scripts/new.sh <name>`: new branch off `main` plus a blank `<name>.html`.
 - `scripts/shot.sh <name> [height] [--motion]`: builds and screenshots the page at 1440/1024/768/390 into `.shots/<name>/` (gitignored).
+- `scripts/show.sh [name]`: starts the dev server and opens the page in the browser. The user must see every section and approve it before it is shipped; `ship.sh` refuses to run otherwise.
 - `scripts/ship.sh ["message"]`: build check, commit, push, verify on GitHub, switch back to `main`, delete the local branch.
 
 Section branches are not merged into `main`. To revisit one: `git fetch origin <name> && git switch <name>`.

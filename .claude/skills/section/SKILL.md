@@ -4,7 +4,7 @@ description: Fast loop for this repo. Turn one reference image into a coded sect
 argument-hint: <name, e.g. hero-01> + attached image
 ---
 
-Convert the attached reference image into a page section and ship it. One image = one branch.
+Convert the attached reference image into a page section, show it to the user, and ship it once they approve. One image = one branch.
 Name: $ARGUMENTS (if empty, derive `<type>-<nn>` from what the image shows, e.g. `pricing-01`, using the next free number).
 
 Work fast: no version lookups, no long written audit, no questions unless the image is missing.
@@ -24,5 +24,6 @@ The stack is already installed and pinned in `package.json`; never add or upgrad
    - Images come from `placeholder-images/` (list the folder first, match the aspect ratio).
    - Mirror the reference; transcribe readable copy; no extra sections. Target 1440 exactly, then sensible layouts at 1024, 768 and 390.
 4. QA: `scripts/shot.sh <name> [height]` writes `.shots/<name>/{1440,1024,768,390}.png`. Compare 1440 with the reference side by side, fix differences, re-run. Run once with `--motion` to confirm the animated path ends fully visible. Two fix rounds at most unless something is clearly broken.
-5. Ship: `SHIP_TRAILER="<the Co-Authored-By line for this session>" scripts/ship.sh "Add <name>: <short description>"`. It builds, commits, pushes, verifies the commit is on GitHub, switches back to `main` and deletes the local branch. If it fails, stop and report; never delete the branch by hand.
-6. Report in at most six lines: branch URL, what matches, what was guessed (copy, font, artwork, motion), anything unreadable. Then wait for the next image.
+5. Show, then stop: run `scripts/show.sh` (starts the dev server and opens the page in the user's browser). Give the user the URL, what matches and what was guessed, in at most six lines, and end the turn. Do not ship in the same turn.
+6. Ship only after the user says it is fine (apply any changes they ask for and show again first): `SHIP_TRAILER="<the Co-Authored-By line for this session>" scripts/ship.sh "Add <name>: <short description>"`. It builds, commits, pushes, verifies the commit is on GitHub, switches back to `main`, deletes the local branch and stops the dev server. If it fails, stop and report; never delete the branch by hand.
+7. Report the branch URL in one line, then wait for the next image.
