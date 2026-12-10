@@ -1,23 +1,18 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/outfit";
 
 @theme {
-  /* Colour (sampled from the reference) */
-  --color-ink: #030000;
-  --color-cream: #f9f3e7;
+  /* Colour (sampled from the reference and the supplied photo) */
+  --color-lime: #bdf842;
+  --color-forest: #055841; /* squiggles, primary button */
+  --color-pine: #0a3d2c; /* headline and body text */
+  --color-night: #022f25; /* page behind the panel */
+  --color-bone: #f7f6f0; /* light squiggles */
   --color-paper: #ffffff;
-  --color-mute: #99998f;
+  --color-ink: #17191a; /* card text */
 
   /* Type */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --text-label: 0.8125rem; /* 13px: column headings + links */
-  --text-label--line-height: 1;
-  --text-legal: 0.6875rem; /* 11px: bottom bar */
-  --text-legal--line-height: 1;
-  --tracking-label: 0.01em;
-
-  /* Layout */
-  --spacing-gutter: clamp(1rem, 2.78vw, 2.5rem); /* 40px at 1440, 16px at 390 */
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -25,7 +20,7 @@
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: var(--color-night);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -37,7 +32,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cream);
+    outline: 2px solid currentColor;
     outline-offset: 4px;
   }
 }
@@ -117,5 +112,41 @@ html.lenis body {
   .hover-zoom:hover img,
   .hover-zoom:focus-visible img {
     transform: scale(1.06);
+  }
+
+  /* ---- hero-02 ---- */
+
+  /* Squiggles are drawn as thick strokes; geometry lives in the SVG */
+  .hero-squiggles path,
+  .hero-squiggles ellipse {
+    fill: none;
+    stroke-linecap: butt;
+    stroke-linejoin: round;
+  }
+
+  .hero-button {
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--color-forest);
+    border-radius: 9999px;
+    color: var(--color-forest);
+    transition:
+      background-color 0.35s var(--ease-out-expo),
+      color 0.35s var(--ease-out-expo),
+      transform 0.5s var(--ease-out-expo);
+  }
+  .hero-button:hover,
+  .hero-button:focus-visible {
+    background: var(--color-forest);
+    color: var(--color-paper);
+    transform: translateY(-2px);
+  }
+  .hero-button--solid {
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+  .hero-button--solid:hover,
+  .hero-button--solid:focus-visible {
+    background: var(--color-pine);
   }
 }
