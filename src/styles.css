@@ -1,23 +1,16 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/inter-tight";
 
 @theme {
   /* Colour (sampled from the reference) */
-  --color-ink: #030000;
-  --color-cream: #f9f3e7;
+  --color-ink: #000000;
   --color-paper: #ffffff;
-  --color-mute: #99998f;
+  --color-cobalt: #1b54d9; /* image backdrop */
 
-  /* Type */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --text-label: 0.8125rem; /* 13px: column headings + links */
-  --text-label--line-height: 1;
-  --text-legal: 0.6875rem; /* 11px: bottom bar */
-  --text-legal--line-height: 1;
-  --tracking-label: 0.01em;
-
-  /* Layout */
-  --spacing-gutter: clamp(1rem, 2.78vw, 2.5rem); /* 40px at 1440, 16px at 390 */
+  /* Type: one tight grotesque throughout */
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --tracking-tight: -0.045em;
+  --tracking-display: -0.075em;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -25,7 +18,7 @@
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -37,7 +30,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cream);
+    outline: 2px solid currentColor;
     outline-offset: 4px;
   }
 }
