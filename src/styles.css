@@ -1,23 +1,29 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource/gochi-hand";
 
 @theme {
   /* Colour (sampled from the reference) */
-  --color-ink: #030000;
-  --color-cream: #f9f3e7;
+  --color-coal: #151515;
+  --color-slate: #1a1a1a; /* address panel */
   --color-paper: #ffffff;
-  --color-mute: #99998f;
+  --color-snow: #f2f2f2;
+  --color-ash: #8a8a8a; /* paragraph, "Repeat." */
+  --color-smoke: #6f6f6f; /* column labels, current link */
 
   /* Type */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --text-label: 0.8125rem; /* 13px: column headings + links */
-  --text-label--line-height: 1;
-  --text-legal: 0.6875rem; /* 11px: bottom bar */
-  --text-legal--line-height: 1;
-  --tracking-label: 0.01em;
-
-  /* Layout */
-  --spacing-gutter: clamp(1rem, 2.78vw, 2.5rem); /* 40px at 1440, 16px at 390 */
+  --font-hand: "Gochi Hand", ui-rounded, cursive;
+  --text-title: 2.8125rem; /* 45px */
+  --text-title--line-height: 3.375rem;
+  --text-lede: 1.375rem; /* 22px */
+  --text-lede--line-height: 1.9375rem;
+  --text-tagline: 1.75rem; /* 28px */
+  --text-tagline--line-height: 2.0625rem;
+  --text-nav: 1.03125rem; /* 16.5px */
+  --text-nav--line-height: 2.125rem;
+  --text-eyebrow: 0.65625rem; /* 10.5px */
+  --text-eyebrow--line-height: 1rem;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -25,7 +31,7 @@
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: var(--color-coal);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -37,7 +43,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cream);
+    outline: 2px solid var(--color-paper);
     outline-offset: 4px;
   }
 }
@@ -66,4 +72,70 @@ html.lenis body {
     display: block;
   }
 
+
+  /* Office photos: tucked behind the bottom edge of the section, they slide
+     out on hover/focus until 90% of the print is visible.
+     --x / --w: position and width in % of the stage, --r: tilt,
+     --hide: share of the print's own height hidden below the edge at rest. */
+  .office-photo {
+    position: absolute;
+    bottom: 0;
+    left: var(--x);
+    width: var(--w);
+    aspect-ratio: 4 / 5;
+    rotate: var(--r);
+    translate: 0 var(--hide);
+    transition: translate 0.8s var(--ease-out-expo);
+    cursor: pointer;
+  }
+  .office-photo:hover,
+  .office-photo:focus-visible {
+    translate: 0 10%;
+  }
+  /* The white frame is a separate element so GSAP can animate its transform
+     without touching the `translate`/`rotate` on the figure itself. */
+  .office-photo__print {
+    height: 100%;
+    padding: 0.5rem;
+    background: var(--color-paper);
+  }
+  .office-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Small screens: three larger prints */
+  .office-photo--1 { --x: -3%; --w: 44%; --r: 4deg; --hide: 45%; z-index: 3; }
+  .office-photo--2,
+  .office-photo--3 { display: none; }
+  .office-photo--4 { --x: 32%; --w: 40%; --r: -4deg; --hide: 22%; z-index: 4; }
+  .office-photo--5 { --x: 63%; --w: 44%; --r: 9deg; --hide: 47%; z-index: 3; }
+
+  @media (width >= 48rem) {
+    .office-photo--1 { --x: 2%; --w: 32%; }
+    .office-photo--4 { --x: 36%; --w: 30%; }
+    .office-photo--5 { --x: 67%; --w: 32%; }
+  }
+
+  /* Desktop: the reference arrangement */
+  @media (width >= 64rem) {
+    .office-photo--1 { --x: 3.75%; --w: 18.75%; --hide: 45%; }
+    .office-photo--2 { display: block; --x: 15.7%; --w: 18%; --r: -14deg; --hide: 72%; z-index: 1; }
+    .office-photo--3 { display: block; --x: 47.15%; --w: 18.6%; --r: -4deg; --hide: 56%; z-index: 3; }
+    .office-photo--4 { --x: 61.2%; --w: 17.9%; --hide: 17%; }
+    .office-photo--5 { --x: 79.9%; --w: 18.6%; --r: 10deg; --hide: 47%; }
+  }
+
+  .footer-link {
+    transition: color 0.3s var(--ease-out-expo);
+  }
+  .footer-link:hover,
+  .footer-link:focus-visible,
+  .footer-link[aria-current="page"] {
+    color: var(--color-smoke);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 1px;
+  }
 }
