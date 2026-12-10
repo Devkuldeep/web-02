@@ -6,10 +6,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Vite project (vanilla JS, ES modules) with Tailwind CSS v4, GSAP + ScrollTrigger and Lenis. No linter or test suite.
 
-- `npm run dev` serves the pages (opens `/footer-01.html`); `npm run build` builds to `dist/`.
-- Pages are standalone `.html` files in the project root, numbered per variant (`footer-01.html`, `footer-02.html`, ...). A new page must be added to `build.rollupOptions.input` in `vite.config.js`.
+- `npm run dev` serves the pages (e.g. `/footer-01.html`); `npm run build` builds to `dist/`.
+- Pages are standalone `.html` files in the project root, numbered per variant (`footer-01.html`, `footer-02.html`, ...). Every root `.html` file is a build input automatically, and every module in `src/animations/` is loaded automatically: its exported `init*` functions run on every page, so each must return early when its section is absent.
 - `src/styles.css` holds the Tailwind `@theme` tokens; `src/main.js` initialises everything; `src/animations/<section>.js` has one module per section; `src/lib/` has the Lenis setup and the text-mask helper. Keep animation code out of the HTML.
 - Motion runs only under `prefers-reduced-motion: no-preference`.
+
+## Section workflow
+
+One reference image becomes one section on its own branch; `main` holds only the shared stack and tooling. The `/section` skill drives the loop with these scripts:
+
+- `scripts/new.sh <name>`: new branch off `main` plus a blank `<name>.html`.
+- `scripts/shot.sh <name> [height] [--motion]`: builds and screenshots the page at 1440/1024/768/390 into `.shots/<name>/` (gitignored).
+- `scripts/ship.sh ["message"]`: build check, commit, push, verify on GitHub, switch back to `main`, delete the local branch.
+
+Section branches are not merged into `main`. To revisit one: `git fetch origin <name> && git switch <name>`.
 
 ## Placeholder images
 

@@ -2,10 +2,17 @@ import './styles.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initLenis } from './lib/lenis.js';
-import { initMedia } from './animations/media.js';
-import { initFooter } from './animations/footer.js';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Every module in src/animations/ is picked up automatically. Each exports
+// one or more init* functions that return early when their section is absent.
+const modules = import.meta.glob('./animations/*.js', { eager: true });
+const inits = Object.values(modules).flatMap((module) =>
+  Object.entries(module)
+    .filter(([name, value]) => name.startsWith('init') && typeof value === 'function')
+    .map(([, value]) => value),
+);
 
 const mm = gsap.matchMedia();
 
@@ -13,8 +20,7 @@ const mm = gsap.matchMedia();
 // motion nothing runs, so the markup stays fully visible and native scroll applies.
 mm.add('(prefers-reduced-motion: no-preference)', () => {
   const { destroy } = initLenis();
-  initMedia();
-  initFooter();
+  inits.forEach((init) => init());
   return destroy; // gsap.matchMedia reverts the tweens/ScrollTriggers itself
 });
 

@@ -1,11 +1,13 @@
+import { readdirSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 
+// Every .html file in the project root is a page; no per-page wiring needed.
+const pages = readdirSync(import.meta.dirname).filter((file) => file.endsWith('.html'));
+
 export default defineConfig({
   plugins: [tailwindcss()],
-  server: { open: '/footer-01.html' },
-  preview: { open: '/footer-01.html' },
   build: {
-    rollupOptions: { input: 'footer-01.html' },
+    rollupOptions: { input: pages },
   },
 });
