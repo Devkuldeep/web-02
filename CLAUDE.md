@@ -1,0 +1,28 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## State of the repository
+
+A Vite project (vanilla JS, ES modules) with Tailwind CSS v4, GSAP + ScrollTrigger and Lenis. No linter or test suite.
+
+- `npm run dev` serves the pages (opens `/footer-01.html`); `npm run build` builds to `dist/`.
+- Pages are standalone `.html` files in the project root, numbered per variant (`footer-01.html`, `footer-02.html`, ...). A new page must be added to `build.rollupOptions.input` in `vite.config.js`.
+- `src/styles.css` holds the Tailwind `@theme` tokens; `src/main.js` initialises everything; `src/animations/<section>.js` has one module per section; `src/lib/` has the Lenis setup and the text-mask helper. Keep animation code out of the HTML.
+- Motion runs only under `prefers-reduced-motion: no-preference`.
+
+## Placeholder images
+
+`placeholder-images/` is a local library of placeholder assets. Use these instead of remote placeholder services or hotlinked images.
+
+Naming is `placeholder-images/<category>/<category>-<width>x<height>.<ext>`, so pick a file by the aspect ratio and size the layout needs:
+
+| Category | Formats | Use |
+| --- | --- | --- |
+| `square`, `portrait`, `landscape-16x9`, `landscape-4x3`, `landscape-3x2` | jpg + png | General content images |
+| `banner-hero` | jpg + png | Wide hero/banner and 1200x630 social images |
+| `thumbnail-icon` | jpg + png | 16–128px icons, 200x150 thumbnail |
+| `ad-sizes` | jpg + png | Standard IAB ad slots (728x90, 300x250, 160x600, …) |
+| `circle-transparent`, `ellipse-transparent`, `rounded-transparent`, `pill-transparent` | png only | Pre-shaped images with transparent backgrounds (avatars, badges, pills); files are prefixed `circle-`, `ellipse-`, `rounded-`, `pill-` |
+
+Only the sizes present on disk exist; list the category directory before referencing a file rather than assuming a size.

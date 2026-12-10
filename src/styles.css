@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  /* Colour (sampled from the reference) */
+  --color-ink: #030000;
+  --color-cream: #f9f3e7;
+  --color-paper: #ffffff;
+  --color-mute: #99998f;
+
+  /* Type */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --text-label: 0.8125rem; /* 13px: column headings + links */
+  --text-label--line-height: 1;
+  --text-legal: 0.6875rem; /* 11px: bottom bar */
+  --text-legal--line-height: 1;
+  --tracking-label: 0.01em;
+
+  /* Layout */
+  --spacing-gutter: clamp(1rem, 2.78vw, 2.5rem); /* 40px at 1440, 16px at 390 */
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cream);
+    outline-offset: 4px;
+  }
+}
+
+/* Lenis (recommended base styles) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@layer components {
+  /* Wordmark strokes: geometry lives in the SVG, paint lives here */
+  .wordmark path,
+  .wordmark circle {
+    fill: none;
+    stroke: var(--color-cream);
+    stroke-width: 88;
+    stroke-linejoin: bevel;
+  }
+  .wordmark .is-solid {
+    fill: var(--color-cream);
+    stroke: none;
+  }
+  .wordmark [data-letter] {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  /* Mask used by src/lib/split.js */
+  .mask {
+    display: block;
+    overflow: clip;
+    padding-block: 0.15em;
+    margin-block: -0.15em;
+  }
+  .mask > span {
+    display: block;
+  }
+
+  /* Link hover: underline wipes in from the left, out to the right */
+  .footer-link {
+    position: relative;
+    display: inline-block;
+    transition: color 0.3s var(--ease-out-expo);
+  }
+  .footer-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -3px 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .footer-link:hover,
+  .footer-link:focus-visible {
+    color: var(--color-paper);
+  }
+  .footer-link:hover::after,
+  .footer-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
