@@ -27,12 +27,15 @@ for _ in $(seq 1 40); do
 done
 
 flags=(--headless=new --disable-gpu --hide-scrollbars)
-suffix=""; budget=4000
-if (( motion )); then suffix="-motion"; budget=6000; else flags+=(--force-prefers-reduced-motion); fi
+# Reduced-motion shots take a plain screenshot: a virtual-time budget can freeze
+# CSS transitions halfway and capture wrong colours. Motion shots need the budget
+# so the GSAP timelines have finished.
+suffix=""
+if (( motion )); then suffix="-motion"; flags+=(--virtual-time-budget=6000); else flags+=(--force-prefers-reduced-motion); fi
 
 for width in 1440 1024 768 390; do
   file="$PWD/$out/$width$suffix.png"
-  google-chrome "${flags[@]}" --window-size="$width,$height" --virtual-time-budget="$budget" \
+  google-chrome "${flags[@]}" --window-size="$width,$height" \
     --screenshot="$file" "http://localhost:$port/$name.html" >/dev/null 2>&1
   echo "$file"
 done

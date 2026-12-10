@@ -1,23 +1,25 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/karla";
+@import "@fontsource-variable/aleo";
 
 @theme {
   /* Colour (sampled from the reference) */
-  --color-ink: #030000;
-  --color-cream: #f9f3e7;
+  --color-cream: #fcf3ec;
+  --color-brick: #94493b;
+  --color-brick-dark: #7c3b2f;
+  --color-ink: #14110f;
+  --color-copy: #6f6763;
+  --color-placeholder: #8c8785;
+  --color-line: #ebdfd8;
   --color-paper: #ffffff;
-  --color-mute: #99998f;
 
   /* Type */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --text-label: 0.8125rem; /* 13px: column headings + links */
-  --text-label--line-height: 1;
-  --text-legal: 0.6875rem; /* 11px: bottom bar */
-  --text-legal--line-height: 1;
-  --tracking-label: 0.01em;
-
-  /* Layout */
-  --spacing-gutter: clamp(1rem, 2.78vw, 2.5rem); /* 40px at 1440, 16px at 390 */
+  --font-sans: "Karla Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Aleo Variable", ui-serif, Georgia, serif;
+  --text-body: 1.0833rem; /* 17.33px: 13px in the 1080-wide reference */
+  --text-body--line-height: 1.5rem;
+  --text-heading: 1.34375rem; /* 21.5px */
+  --text-heading--line-height: 1.625rem;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -25,14 +27,20 @@
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: var(--color-cream);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* No CSS transitions until the page has settled (main.js adds .is-ready):
+     otherwise links can visibly fade in from the browser's default colours. */
+  html:not(.is-ready) * {
+    transition: none !important;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-cream);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-brick);
+    outline-offset: 3px;
   }
 }
 
@@ -60,4 +68,29 @@ html.lenis body {
     display: block;
   }
 
+  .footer-link {
+    transition: color 0.3s var(--ease-out-expo);
+  }
+  .footer-link:hover,
+  .footer-link:focus-visible {
+    color: var(--color-brick);
+  }
+
+  .footer-social {
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    background: var(--color-paper);
+    color: var(--color-brick);
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      background-color 0.3s var(--ease-out-expo),
+      color 0.3s var(--ease-out-expo);
+  }
+  .footer-social:hover,
+  .footer-social:focus-visible {
+    transform: translateY(-4px);
+    background: var(--color-brick);
+    color: var(--color-paper);
+  }
 }
