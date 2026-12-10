@@ -14,6 +14,7 @@ fi
 
 git switch -q main
 git switch -q -c "$name"
+mkdir -p src/animations "src/assets/$name"
 
 cat > "$name.html" <<HTML
 <!doctype html>
@@ -25,6 +26,8 @@ cat > "$name.html" <<HTML
     <script type="module" src="/src/main.js"></script>
   </head>
   <body id="top" class="bg-paper font-sans text-ink">
+    <!-- Motion kit (src/lib/motion.js): data-reveal-group on a block, data-reveal
+         ("up" | "fade" | "mask" | "rise" | "scale") on its items, data-parallax on images. -->
     <main></main>
   </body>
 </html>

@@ -66,4 +66,56 @@ html.lenis body {
     display: block;
   }
 
+  /* ---- Hover kit (shared by every section) ---- */
+
+  /* Colour change on hover/focus: set --hover-color on the element or a parent */
+  .hover-color {
+    transition: color 0.3s var(--ease-out-expo);
+  }
+  .hover-color:hover,
+  .hover-color:focus-visible {
+    color: var(--hover-color, currentColor);
+  }
+
+  /* Underline wipes in from the left and out to the right */
+  .hover-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .hover-underline::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.15em 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .hover-underline:hover::after,
+  .hover-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  /* Lifts by 4px */
+  .hover-lift {
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .hover-lift:hover,
+  .hover-lift:focus-visible {
+    transform: translateY(-4px);
+  }
+
+  /* Image zooms inside its (clipping) frame when the frame is hovered */
+  .hover-zoom {
+    overflow: clip;
+  }
+  .hover-zoom img {
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  .hover-zoom:hover img,
+  .hover-zoom:focus-visible img {
+    transform: scale(1.06);
+  }
 }
