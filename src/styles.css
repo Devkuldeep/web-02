@@ -1,23 +1,25 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/archivo/wdth.css";
 
 @theme {
   /* Colour (sampled from the reference) */
-  --color-ink: #030000;
-  --color-cream: #f9f3e7;
-  --color-paper: #ffffff;
-  --color-mute: #99998f;
+  --color-paper: #e8e7e0;
+  --color-ink: #1d1c18;
+  --color-sage: #adc3bb;
+  --color-pine: #397870;
+  --color-lilac: #e9cde5;
+  --color-orchid: #e09be6;
+  --color-peach: #f7b8a2;
+  --color-flame: #fb5a01;
+  --color-rose: #c5a0a0;
+  --color-wine: #7e1320;
+  --color-haze: #b1bfda;
+  --color-cobalt: #4674c8;
 
   /* Type */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --text-label: 0.8125rem; /* 13px: column headings + links */
-  --text-label--line-height: 1;
-  --text-legal: 0.6875rem; /* 11px: bottom bar */
-  --text-legal--line-height: 1;
-  --tracking-label: 0.01em;
-
-  /* Layout */
-  --spacing-gutter: clamp(1rem, 2.78vw, 2.5rem); /* 40px at 1440, 16px at 390 */
+  --font-display: "Archivo Variable", "Inter Variable", ui-sans-serif, sans-serif;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -117,5 +119,49 @@ html.lenis body {
   .hover-zoom:hover img,
   .hover-zoom:focus-visible img {
     transform: scale(1.06);
+  }
+}
+
+/* hero-03: wordmark with inline icons. Everything is sized in em off the
+   headline's cqw font-size, so the composition scales as one piece. */
+@layer components {
+  .plumpy {
+    font-family: var(--font-display);
+    font-size: 14.6cqw; /* fills the width on small screens */
+    font-weight: 700;
+    font-stretch: 98%;
+    line-height: 1.027;
+    letter-spacing: -0.042em;
+  }
+  @media (width >= 64rem) {
+    .plumpy {
+      font-size: 12.9cqw; /* 186px at 1440 */
+    }
+  }
+  .plumpy__line {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  /* Unicase L and T: capitals drawn at x-height, heavier to keep the stroke. */
+  .plumpy__sc {
+    font-size: 0.76em;
+    font-weight: 900;
+    line-height: 0;
+  }
+  .plumpy__icon {
+    flex: none;
+    position: relative;
+    top: 0.085em; /* optical: centre on the x-height, not the line box */
+  }
+  .plumpy__icon svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: rotate 0.6s var(--ease-out-expo), scale 0.6s var(--ease-out-expo);
+  }
+  .plumpy__icon:hover svg {
+    rotate: -8deg;
+    scale: 1.08;
   }
 }
