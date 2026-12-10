@@ -30,6 +30,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* No CSS transitions until the page has settled (main.js adds .is-ready):
+     otherwise links can visibly fade in from the browser's default colours. */
+  html:not(.is-ready) * {
+    transition: none !important;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-cream);
     outline-offset: 4px;

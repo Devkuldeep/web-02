@@ -26,4 +26,10 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 
 // Layout shifts once the webfont and images land; re-measure trigger positions.
 document.fonts.ready.then(() => ScrollTrigger.refresh());
-window.addEventListener('load', () => ScrollTrigger.refresh());
+window.addEventListener('load', () => {
+  ScrollTrigger.refresh();
+  // Hover transitions switch on two frames after load (see styles.css).
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => document.documentElement.classList.add('is-ready')),
+  );
+});

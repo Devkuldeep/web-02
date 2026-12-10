@@ -18,6 +18,8 @@ The stack is already installed and pinned in `package.json`; never add or upgrad
    - Markup in `<name>.html`, Tailwind utilities first.
    - New tokens go in `@theme` in `src/styles.css`; reuse existing ones where they fit. Custom CSS only for what utilities cannot express, in `@layer components`, with class names prefixed by the section type.
    - Motion in `src/animations/<name>.js`, exporting `init<Name>()` that returns early if its root `[data-<type>]` element is missing. `src/main.js` picks it up automatically; do not edit `main.js` or `vite.config.js`.
+   - Never give a colour token and a size token the same name (`--color-body` + `--text-body` both become `text-body` and one silently loses).
+   - Fonts: add the Fontsource package the reference needs and swap the `@import` and `--font-*` tokens in `src/styles.css` on the branch. A font installed on a branch stays in `node_modules` after shipping, which is harmless.
    - Reuse `src/lib/split.js` (`maskLines`) for text reveals. Animate only `transform` and `opacity`.
    - Images come from `placeholder-images/` (list the folder first, match the aspect ratio).
    - Mirror the reference; transcribe readable copy; no extra sections. Target 1440 exactly, then sensible layouts at 1024, 768 and 390.
