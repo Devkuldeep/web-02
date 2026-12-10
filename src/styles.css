@@ -49,23 +49,6 @@ html.lenis body {
 }
 
 @layer components {
-  /* Wordmark strokes: geometry lives in the SVG, paint lives here */
-  .wordmark path,
-  .wordmark circle {
-    fill: none;
-    stroke: var(--color-cream);
-    stroke-width: 88;
-    stroke-linejoin: bevel;
-  }
-  .wordmark .is-solid {
-    fill: var(--color-cream);
-    stroke: none;
-  }
-  .wordmark [data-letter] {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-  }
-
   /* Mask used by src/lib/split.js */
   .mask {
     display: block;
@@ -77,29 +60,4 @@ html.lenis body {
     display: block;
   }
 
-  /* Link hover: underline wipes in from the left, out to the right */
-  .footer-link {
-    position: relative;
-    display: inline-block;
-    transition: color 0.3s var(--ease-out-expo);
-  }
-  .footer-link::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -3px 0;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform 0.5s var(--ease-out-expo);
-  }
-  .footer-link:hover,
-  .footer-link:focus-visible {
-    color: var(--color-paper);
-  }
-  .footer-link:hover::after,
-  .footer-link:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left center;
-  }
 }

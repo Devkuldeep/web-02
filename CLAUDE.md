@@ -13,7 +13,7 @@ A Vite project (vanilla JS, ES modules) with Tailwind CSS v4, GSAP + ScrollTrigg
 
 ## Section workflow
 
-One reference image becomes one section on its own branch; `main` holds only the shared stack and tooling. The `/section` skill drives the loop with these scripts:
+One reference image becomes one section on its own branch; `main` holds only the shared stack and tooling. `main` therefore has no pages of its own (so `npm run build` only works on a section branch). Existing section branches on GitHub: `footer-01`. The `/section` skill drives the loop with these scripts:
 
 - `scripts/new.sh <name>`: new branch off `main` plus a blank `<name>.html`.
 - `scripts/shot.sh <name> [height] [--motion]`: builds and screenshots the page at 1440/1024/768/390 into `.shots/<name>/` (gitignored).
